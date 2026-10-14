@@ -24,3 +24,73 @@
 .form__label {
     padding-bottom: .5rem;
 }
+
+/* --- Añadidos: listado de administración --- */
+
+.admin {
+    max-width: 560px;
+    margin: 2.5rem auto 0;
+    width: 100%;
+}
+
+.admin__cabecera {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.4rem;
+}
+
+.admin__titulo { font-size: 1.05rem; font-weight: 700; }
+
+.admin__nota {
+    font-size: 0.85rem;
+    color: #7e7e7e;
+    margin-bottom: 1rem;
+}
+
+.admin__lista { list-style: none; padding: 0; margin: 0; }
+
+.admin__fila {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.admin__miniatura {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 6px;
+    flex-shrink: 0;
+}
+
+.admin__datos { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.admin__datos strong { font-size: 0.95rem; }
+.admin__datos span { font-size: 0.82rem; color: #7e7e7e; }
+
+.admin__acciones { display: flex; gap: 0.4rem; }
+
+.admin__btn {
+    background: none;
+    border: 1px solid #2a7ae4;
+    color: #2a7ae4;
+    border-radius: 6px;
+    padding: 0.35rem 0.8rem;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+.admin__btn:hover { background: #2a7ae4; color: #fff; }
+
+.admin__btn--borrar { border-color: #c5283d; color: #c5283d; }
+.admin__btn--borrar:hover { background: #c5283d; color: #fff; }
+
+.admin__editando {
+    font-size: 0.88rem;
+    color: #2a7ae4;
+    min-height: 1.3em;
+    margin-bottom: 0.3rem;
+}

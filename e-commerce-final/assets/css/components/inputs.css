@@ -62,3 +62,12 @@
 .input-container--invalid .input-message-error--mensaje {
     top: 92.5%;
 }
+
+/* Aviso del formulario de contacto (antes era un alert del navegador). */
+.formulario__aviso {
+    margin-top: 0.8rem;
+    font-size: 0.9rem;
+    min-height: 1.3em;
+}
+.formulario__aviso[data-tipo="ok"]    { color: #1b7a43; }
+.formulario__aviso[data-tipo="error"] { color: #c5283d; }

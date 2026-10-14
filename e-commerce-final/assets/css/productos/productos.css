@@ -85,3 +85,27 @@
     line-height: 16px;
     text-decoration: none;
 }
+/* --- Añadidos: catálogo dinámico --- */
+
+.productos__cuenta {
+    font-size: 0.85rem;
+    color: #a2a2a2;
+}
+
+.productos__vacio {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    color: #464646;
+    font-size: 1.05rem;
+}
+
+.productos__card {
+    display: flex;
+    flex-direction: column;
+}
+
+.productos__card___imagen {
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    width: 100%;
+}

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 
 <head>
     <meta charset="UTF-8">
@@ -43,6 +43,17 @@
                     <input type="search" id="buscar" name="query" class="" placeholder="¿Qué deseas buscar?">
                     <button class="" type="submit"><i class="fa fa-search"></i></button>
                 </form>
+
+            <section class="admin">
+                <div class="admin__cabecera">
+                    <h3 class="admin__titulo">Productos en el catálogo (<span id="admin-cuenta">0</span>)</h3>
+                    <button type="button" class="admin__btn" id="btn-restaurar">Restaurar ejemplo</button>
+                </div>
+                <p class="admin__nota">
+                    Los cambios se guardan en este navegador: el sitio es estático y no tiene servidor.
+                </p>
+                <ul class="admin__lista" id="lista-productos"></ul>
+            </section>
             </div>
         </nav>
     </header>
@@ -84,15 +95,33 @@
                         <span class="input-message-error">Este campo no es valido</span>
                     </div>
                     <div class="input-container">
-                        <textarea name="descripción" id="descripción" class="input"
+                        <textarea name="descripcion" id="descripcion" class="input"
                             placeholder="Descripción del producto" required data-tipo="descripción" cols="30"
                             rows="3"></textarea>
                         <label class="input-label input-label--descripción" for="descripción">Descripción del
                             producto</label>
                         <span class="input-message-error">Este campo no es valido</span>
                     </div>
+                <div class="input-container">
+                        <select name="categoria" id="categoria" class="input"></select>
+                        <label class="input-label" for="categoria">Categoría</label>
+                    </div>
+
+                    <div class="input-container">
+                        <select name="imagen" id="imagen" class="input">
+                            <option value="assets/img/productos/13.svg">Imagen 1</option>
+                            <option value="assets/img/productos/22.svg">Imagen 2</option>
+                            <option value="assets/img/productos/33.svg">Imagen 3</option>
+                            <option value="assets/img/productos/26.svg">Imagen 4</option>
+                            <option value="assets/img/productos/15.svg">Imagen 5</option>
+                        </select>
+                        <label class="input-label" for="imagen">Imagen</label>
+                    </div>
                 </fieldset>
-                <button class="button button-agregar">Agregar Producto</button>
+
+                <p class="admin__editando" id="producto-id"></p>
+                <p class="formulario__aviso" id="aviso-admin" role="status" aria-live="polite"></p>
+                <button class="button button-agregar">Agregar producto</button>
             </form>
         </section>
 
@@ -137,6 +166,7 @@
     </footer>
 
     <script src="../../assets/components/file-upload.js"></script>
+    <script type="module" src="../js/admin.js"></script>
 </body>
 
 </html>
