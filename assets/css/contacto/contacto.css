@@ -1,37 +1,61 @@
+/* Contact: one glass card floating over the ambient glow. */
 .contacto {
-    padding: 1rem 2rem;
-    background: #EAF2FD;
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    background: var(--glass);
+    border: 1px solid var(--glass-edge);
+    border-radius: var(--r3);
+    box-shadow: var(--glass-shadow);
+    box-sizing: border-box;
+    margin: var(--s5) var(--gutter);
+    padding: var(--s4) var(--s3);
+}
+
+/* Line up with the product grid on wide screens. */
+@media (min-width: 1200px) {
+    .contacto {
+        margin-left: max(var(--gutter), calc((100% - var(--content-max)) / 2));
+        margin-right: max(var(--gutter), calc((100% - var(--content-max)) / 2));
+    }
 }
 
 .listaNavegacion {
     text-align: center;
 }
 
-.listaNavegacion__enlace{
-    padding: .5rem 0;
+.listaNavegacion__logo {
+    height: 40px;
+    margin-bottom: var(--s2);
+    width: auto;
+}
+
+.listaNavegacion__enlace {
+    padding: var(--s1) 0;
 }
 
 .listaNavegacion__enlace a {
-    color: #464646;
-    font-family: 'Raleway';
-    font-style: normal;
+    color: var(--ink);
+    font-size: var(--text-base);
     font-weight: 500;
-    font-size: 16px;
-    line-height: 19px;
+    line-height: var(--leading-base);
     text-decoration: none;
 }
 
+.listaNavegacion__enlace a:hover {
+    color: var(--blue-deep);
+    text-decoration: underline;
+}
+
 .formulario {
-    padding-top: 1.5rem;
+    padding-top: var(--s3);
 }
 
 .form__label {
-    color: #464646;
-    font-family: 'Raleway';
-    font-style: normal;
+    color: var(--ink);
+    font-size: var(--text-lg);
     font-weight: 700;
-    font-size: 16px;
-    line-height: 19px;
+    line-height: var(--leading-lg);
+    padding-bottom: var(--s1);
 }
 
 .input-container {
@@ -40,15 +64,24 @@
     position: relative;
 }
 
-.formulario {
-    *margin: 0 auto;
+.button {
+    background-color: var(--blue-deep);
+    border: none;
+    border-radius: var(--r1);
+    color: #FFFFFF;
+    cursor: pointer;
+    font-family: 'Raleway', sans-serif;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    height: var(--s5);
+    line-height: var(--leading-sm);
+    margin-top: var(--s2);
+    padding: 0 var(--s3);
+    text-decoration: none;
+    transition: background-color 0.2s, transform 0.2s;
 }
 
-.button {
-    background-color: #2A7AE4;
-    border: none;
-    color: #FFFFFF;
-    margin-top: 1rem;
-    padding: 12px 16px;
-    text-decoration: none;
+.button:hover {
+    background-color: var(--blue);
+    transform: translateY(-2px);
 }

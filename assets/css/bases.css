@@ -1,18 +1,110 @@
+/* ------------------------------------------------------------------
+   Design tokens
+   Every spacing value is a multiple of 8px; there are four font sizes.
+   ------------------------------------------------------------------ */
+:root {
+    /* 8-point grid */
+    --s1: 8px;
+    --s2: 16px;
+    --s3: 24px;
+    --s4: 32px;
+    --s5: 48px;
+    --s6: 64px;
+    --s7: 96px;
+
+    --gutter: var(--s2);
+    --header-h: 72px;
+    --content-max: 1280px;
+
+    /* Type scale: sm / base / lg / xl */
+    --text-sm: 0.875rem;                       /* 14px  labels, meta, buttons */
+    --text-base: 1rem;                         /* 16px  body, names, inputs   */
+    --text-lg: 1.5rem;                         /* 24px  prices, section titles */
+    --text-xl: 2.5rem;                         /* 40px  hero (64px on desktop) */
+    --leading-sm: 24px;
+    --leading-base: 24px;
+    --leading-lg: 32px;
+    --leading-xl: 48px;
+
+    /* Colour */
+    --ink: #2B2F36;
+    --ink-soft: #5A6070;
+    --blue: #2A7AE4;
+    --blue-deep: #1D5FBA;
+    --page: #F2F6FC;
+    --danger: #C5283D;
+    --ok: #1B7A43;
+
+    /* Glass */
+    --glass: rgba(255, 255, 255, 0.62);
+    --glass-strong: rgba(255, 255, 255, 0.78);
+    --glass-edge: rgba(255, 255, 255, 0.7);
+    --glass-blur: blur(16px) saturate(1.4);
+    --glass-shadow: 0 8px 32px rgba(24, 48, 96, 0.14);
+
+    /* Radius */
+    --r1: 8px;
+    --r2: 16px;
+    --r3: 24px;
+}
+
+@media (min-width: 768px) {
+    :root {
+        --gutter: var(--s4);
+        --header-h: 80px;
+        --text-xl: 4rem;                       /* 64px */
+        --leading-xl: 72px;
+    }
+}
+
+@media (min-width: 1200px) {
+    :root {
+        --gutter: var(--s6);
+    }
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--header-h) + var(--s2));
+}
+
+/* ------------------------------------------------------------------
+   Page shell + ambient light
+   ------------------------------------------------------------------ */
 .app {
-    background-color: #F5F5F5;
+    background-color: var(--page);
+    color: var(--ink);
     display: grid;
-    grid-template-areas: 
-    "header"
-    "contenido"
-    "footer";
-    grid-template-columns: auto;
-    grid-template-rows: auto auto auto;
+    grid-template-areas:
+        "header"
+        "contenido"
+        "footer";
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr auto;
     font-family: 'Raleway', sans-serif;
+    font-size: var(--text-base);
+    line-height: var(--leading-base);
+    isolation: isolate;
+    min-height: 100vh;
+    padding-top: var(--header-h);
+}
+
+/* Soft coloured glows that sit behind everything, so the glass has
+   something to refract. They stay fixed while the content scrolls. */
+.app::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(60vmax 50vmax at 8% 12%, rgba(42, 122, 228, 0.20), transparent 60%),
+        radial-gradient(50vmax 45vmax at 95% 40%, rgba(235, 78, 64, 0.11), transparent 60%),
+        radial-gradient(55vmax 45vmax at 30% 105%, rgba(70, 168, 96, 0.13), transparent 60%);
 }
 
 .header {
     grid-area: header;
-    padding: 1rem 0;
 }
 
 .contenido {
@@ -25,4 +117,25 @@
 
 .footer {
     grid-area: footer;
+}
+
+/* ------------------------------------------------------------------
+   Accessibility
+   ------------------------------------------------------------------ */
+:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
 }

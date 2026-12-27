@@ -1,111 +1,135 @@
 .productos {
-    padding: 1rem 1rem;
+    margin: 0 auto;
+    max-width: var(--content-max);
+    padding: var(--s6) var(--gutter) var(--s4);
 }
+
 .productos__items {
-    padding: 1rem 0;
+    padding: 0 0 var(--s6);
+}
+
+.productos__items:last-child {
+    padding-bottom: 0;
 }
 
 .productos__header {
-    align-items: center;
+    align-items: baseline;
     display: flex;
     justify-content: space-between;
-    padding-bottom: .5rem;
+    margin-bottom: var(--s3);
 }
 
 .productos__titulo {
-    color: #464646;
-    font-family: 'Raleway';
-    font-style: normal;
+    color: var(--ink);
+    font-size: var(--text-lg);
     font-weight: 700;
-    font-size: 22px;
-    line-height: 26px;
+    line-height: var(--leading-lg);
+}
+
+.productos__cuenta {
+    color: var(--ink-soft);
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
 }
 
 .productos__boton {
     background: none;
     border: none;
-    color: #2A7AE4;
-    font-family: 'Raleway';
-    font-style: normal;
-    font-weight: 700;
-    font-size: 14px;
-    line-height: 16px;
-}
-
-.productos__boton:hover {
+    color: var(--blue-deep);
     cursor: pointer;
-}
-
-.productos__contenido {
-    display: flex;
-    flex-wrap: wrap;
-}
-
-.productos__card {
-    margin-right: 1rem;
-    width: calc(50% - .5rem);
-}
-
-.productos__card:nth-last-child(odd){
-    margin-right: 0;
-}
-
-.productos__card___imagen {
-    width: 100%;
-}
-
-.productos__card___base {
-    padding: .25rem 0 .75rem .1rem;
-}
-
-.productos__card___titulo {
-    color: #464646;
-    font-family: 'Raleway';
-    font-style: normal;
-    font-weight: 500;
-    font-size: 14px;
-    line-height: 16px;
-}
-
-.productos__card___precio {
-    color: #464646;
-    font-family: 'Raleway';
-    font-style: normal;
+    font-size: var(--text-sm);
     font-weight: 700;
-    font-size: 16px;
-    line-height: 19px;
-}
-
-.productos__card___descripcion a {
-    color: #2A7AE4;
-    font-family: 'Raleway';
-    font-style: normal;
-    font-weight: 700;
-    font-size: 14px;
-    line-height: 16px;
-    text-decoration: none;
-}
-/* --- Añadidos: catálogo dinámico --- */
-
-.productos__cuenta {
-    font-size: 0.85rem;
-    color: #a2a2a2;
+    line-height: var(--leading-sm);
 }
 
 .productos__vacio {
+    color: var(--ink);
+    font-size: var(--text-base);
+    padding: var(--s5) var(--s2);
     text-align: center;
-    padding: 2.5rem 1rem;
-    color: #464646;
-    font-size: 1.05rem;
+}
+
+/* Product grid: columns follow the available width, gaps are 16/24px. */
+.productos__contenido {
+    display: grid;
+    gap: var(--s4) var(--s2);
+    grid-template-columns: repeat(auto-fill, minmax(152px, 1fr));
 }
 
 .productos__card {
     display: flex;
     flex-direction: column;
+    min-width: 0;
+    position: relative;
 }
 
 .productos__card___imagen {
     aspect-ratio: 1 / 1;
+    background-color: #FFFFFF;
+    border-radius: var(--r2);
+    box-shadow: 0 8px 24px -12px rgba(24, 48, 96, 0.35);
+    display: block;
     object-fit: cover;
+    transition: box-shadow 0.25s, transform 0.25s;
     width: 100%;
+}
+
+.productos__card:hover .productos__card___imagen {
+    box-shadow: 0 24px 40px -16px rgba(42, 122, 228, 0.55), 0 0 0 1px rgba(42, 122, 228, 0.25);
+    transform: translateY(-4px);
+}
+
+.productos__card___base {
+    padding: var(--s2) var(--s1) 0;
+}
+
+.productos__card___titulo {
+    color: var(--ink);
+    font-size: var(--text-base);
+    font-weight: 600;
+    line-height: var(--leading-base);
+}
+
+.productos__card___precio {
+    color: var(--ink);
+    font-size: var(--text-lg);
+    font-weight: 700;
+    line-height: var(--leading-lg);
+}
+
+.productos__card___descripcion a {
+    color: var(--blue-deep);
+    display: inline-block;
+    font-size: var(--text-sm);
+    font-weight: 700;
+    line-height: var(--leading-sm);
+    padding: var(--s1) 0;
+    text-decoration: none;
+}
+
+.productos__card___descripcion a:hover {
+    text-decoration: underline;
+}
+
+/* In the catalogue the price comes first: it floats over the photo as a
+   glass chip, and the name and link sit below the image. */
+.productos__contenido .productos__card___header {
+    display: contents;
+}
+
+.productos__contenido .productos__card___precio {
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    background: var(--glass-strong);
+    border: 1px solid var(--glass-edge);
+    border-radius: var(--r1);
+    box-shadow: var(--glass-shadow);
+    left: var(--s1);
+    max-width: calc(100% - var(--s2));
+    overflow: hidden;
+    padding: 0 var(--s1);
+    position: absolute;
+    text-overflow: ellipsis;
+    top: var(--s1);
+    white-space: nowrap;
 }

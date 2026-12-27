@@ -1,14 +1,25 @@
 .login {
-    padding: 2.5rem 0;
-    text-align: -moz-center;
+    margin: 0 auto;
+    max-width: 480px;
+    padding: var(--s6) var(--gutter) var(--s2);
 }
 
+/* The sign-in form is the page's one glass card. */
 .login__formulario {
-    max-width: 412px;
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    background: var(--glass);
+    border: 1px solid var(--glass-edge);
+    border-radius: var(--r3);
+    box-shadow: var(--glass-shadow);
+    box-sizing: border-box;
+    padding: var(--s4) var(--s3);
 }
 
 .button-entrar {
-    display: block;
-    margin-top: 1rem;
-    padding: 1rem 1rem;
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    margin-top: var(--s3);
+    padding: 0 var(--s3);
 }

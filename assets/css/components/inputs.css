@@ -1,15 +1,18 @@
 .input {
-    color: #413B3B;
+    background: rgba(255, 255, 255, 0.55);
     border: none;
-    border-bottom: 1px solid #C8C8C8;
-    border-radius: 5px;
+    border-bottom: 1px solid var(--ink-soft);
+    border-radius: var(--r1) var(--r1) 0 0;
     box-sizing: border-box;
-    font-size: 15px;
+    color: var(--ink);
+    font-family: 'Raleway', sans-serif;
+    font-size: var(--text-base);
     font-style: normal;
     font-weight: 400;
-    line-height: 20px;
-    margin: .5rem 0;
-    padding: 1.5rem 0.5rem 0.75rem;
+    line-height: var(--leading-base);
+    margin: var(--s1) 0;
+    padding: var(--s3) var(--s1) var(--s1);
+    transition: background-color 0.2s, border-color 0.2s;
 }
 
 .input::placeholder {
@@ -18,32 +21,34 @@
 }
 
 .input:focus {
+    background: #FFFFFF;
+    border-bottom-color: var(--blue);
     outline: none;
 }
 
 .input-label {
-    color: #A2A2A2;
+    color: var(--ink-soft);
     cursor: text;
-    font-family: 'Raleway';
+    font-family: 'Raleway', sans-serif;
+    font-size: var(--text-base);
     font-style: normal;
     font-weight: 400;
+    left: var(--s1);
+    line-height: var(--leading-base);
+    pointer-events: none;
     position: absolute;
-    top: 2rem;
-    left: 0.5rem;
-    font-size: 16px;
-    line-height: 20px;
+    top: var(--s4);
     transition: all 0.25s;
 }
 
 .input-label--message {
-    top: 2rem;
+    top: var(--s4);
 }
 
-.input:not(:placeholder-shown) + .input-label, 
+.input:not(:placeholder-shown) + .input-label,
 .input:focus + .input-label {
-    font-size: 0.875rem;
-    top: 0.75rem;
-    transition: all 0.25s;
+    font-size: var(--text-sm);
+    top: var(--s1);
 }
 
 .input-message-error {
@@ -51,10 +56,11 @@
 }
 
 .input-container--invalid .input-message-error {
-    color: #df2525;
+    color: var(--danger);
     display: block;
-    font-size: 14px;
-    padding-left: 0.5rem;
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    padding-left: var(--s1);
     position: absolute;
     top: 87.5%;
 }
@@ -65,9 +71,10 @@
 
 /* Aviso del formulario de contacto (antes era un alert del navegador). */
 .formulario__aviso {
-    margin-top: 0.8rem;
-    font-size: 0.9rem;
-    min-height: 1.3em;
+    font-size: var(--text-sm);
+    line-height: var(--leading-sm);
+    margin-top: var(--s1);
+    min-height: var(--s3);
 }
-.formulario__aviso[data-tipo="ok"]    { color: #1b7a43; }
-.formulario__aviso[data-tipo="error"] { color: #c5283d; }
+.formulario__aviso[data-tipo="ok"]    { color: var(--ok); }
+.formulario__aviso[data-tipo="error"] { color: var(--danger); }

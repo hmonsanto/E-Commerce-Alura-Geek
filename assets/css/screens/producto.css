@@ -1,61 +1,72 @@
+.producto {
+    margin: 0 auto;
+    max-width: var(--content-max);
+    padding: var(--s5) var(--gutter) var(--s4);
+}
+
+/* Product detail: one glass card, the price leads. */
 .producto__card {
-    margin: initial;
+    -webkit-backdrop-filter: var(--glass-blur);
+    backdrop-filter: var(--glass-blur);
+    background: var(--glass);
+    border: 1px solid var(--glass-edge);
+    border-radius: var(--r3);
+    box-shadow: var(--glass-shadow);
+    box-sizing: border-box;
+    flex-direction: column;
+    gap: var(--s3);
+    margin: 0 0 var(--s6);
+    padding: var(--s3);
     width: auto;
 }
 
 .productos__card___imagen-producto {
-    height: 10rem;
+    aspect-ratio: 1 / 1;
     width: 100%;
-    min-width: 15.875rem;
-    object-fit: cover;
 }
 
-.productos__card___base,
-.productos__items {
-    padding: 0 1rem;
+.producto__card .productos__card___base {
+    padding: 0;
 }
 
-.productos__card___base {
-    padding-top: 1rem;
+.producto__card .productos__card___header {
+    display: flex;
+    flex-direction: column-reverse;
 }
 
-.productos__card___descripcion {
-    color: #333333;
-    line-height: 1.5rem;
-    margin: 1rem 0;
-    *text-align: justify;
+.producto__card .productos__card___precio {
+    font-size: var(--text-xl);
+    letter-spacing: -0.02em;
+    line-height: var(--leading-xl);
 }
 
+.producto__card .productos__card___titulo {
+    font-size: var(--text-lg);
+    font-weight: 700;
+    line-height: var(--leading-lg);
+}
 
- /* Extra small devices (phones, 600px and down) */
- @media only screen and (max-width: 600px) {
-     
- }
+.producto__card .productos__card___descripcion {
+    color: var(--ink-soft);
+    margin: var(--s2) 0 0;
+    max-width: 60ch;
+}
 
- /* Small devices (portrait tablets and large phones, 600px and up) */
- @media only screen and (min-width: 600px) {
+/* Portrait tablets and up: image beside the details. */
+@media only screen and (min-width: 600px) {
     .producto__card {
         align-items: center;
-        display: flex;
-        padding: 1rem 1rem;
+        flex-direction: row;
+        gap: var(--s5);
+        padding: var(--s4);
     }
- }
- 
- /* Medium devices (landscape tablets, 768px and up) */
- @media only screen and (min-width: 768px) {
-    .producto__card {
-        margin: auto;
-        width: 88%;
+
+    .productos__card___imagen-producto {
+        flex: none;
+        width: 320px;
     }
-     
- }
- 
- /* Large devices (laptops/desktops, 992px and up) */
- @media only screen and (min-width: 992px) {
-     
- }
- 
- /* Extra large devices (large laptops and desktops, 1200px and up) */
- @media only screen and (min-width: 1200px) {
-     
- } 
+
+    .producto__card .productos__card___base {
+        flex: 1;
+    }
+}

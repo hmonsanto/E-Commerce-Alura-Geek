@@ -1,36 +1,63 @@
+/* Floating glass header: it sits above the hero, then above the page. */
+.header {
+    background: var(--glass-strong);
+    border-bottom: 1px solid var(--glass-edge);
+    box-shadow: 0 1px 0 rgba(24, 48, 96, 0.06), var(--glass-shadow);
+    height: var(--header-h);
+    left: 0;
+    padding: 0;
+    position: fixed;
+    right: 0;
+    top: 0;
+    z-index: 10;
+}
+
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+    .header {
+        -webkit-backdrop-filter: var(--glass-blur);
+        backdrop-filter: var(--glass-blur);
+        background: var(--glass);
+    }
+}
+
 .header__nav--home {
     align-items: center;
     display: flex;
+    gap: var(--s3);
+    height: 100%;
     justify-content: space-between;
     margin: 0 auto;
-    width: 88%;
-}
-
-.header__nav__link,
-.header__nav__wrapper {
-    width: 50%;
+    max-width: var(--content-max);
+    padding: 0 var(--gutter);
 }
 
 .header__nav__link {
     display: flex;
-    justify-content: space-evenly;
+    flex: none;
 }
 
 .header__nav__link__logo {
-    width: -moz-available;
-    max-width: 176px;
+    display: block;
+    height: 40px;
+    width: auto;
 }
 
 .header__nav__wrapper {
-    display: flex;
-    justify-content: space-evenly;
-    flex-direction: row-reverse;
     align-items: center;
+    display: flex;
+    flex: none;
+    flex-direction: row-reverse;
+    gap: var(--s2);
 }
 
 .header-utilitario-busca {
-    font-size: 17.5px;
-    color: #464646;
+    align-items: center;
+    color: var(--ink);
+    display: flex;
+    font-size: var(--text-base);
+    height: var(--s5);
+    justify-content: center;
+    width: var(--s5);
 }
 
 .header-utilitario-busca:hover {
@@ -38,12 +65,24 @@
 }
 
 .header__nav__link--login {
-    color: #2A7AE4;
-    border: 1px solid #2A7AE4;
+    align-items: center;
+    border: 1px solid var(--blue);
+    border-radius: var(--r1);
     box-sizing: border-box;
-    padding: .75rem 1rem;
-    text-align: center;
+    color: var(--blue-deep);
+    font-size: var(--text-sm);
+    font-weight: 700;
+    height: var(--s5);
+    justify-content: center;
+    line-height: var(--leading-sm);
+    padding: 0 var(--s3);
     text-decoration: none;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.header__nav__link--login:hover {
+    background: var(--blue);
+    color: #FFFFFF;
 }
 
 .header-barraBusca__wrapper {
@@ -51,8 +90,18 @@
 }
 
 .header-barraBusca__wrapper__form {
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.7);
+    border: 1px solid var(--glass-edge);
+    border-radius: var(--s3);
+    display: flex;
+    height: var(--s5);
+    transition: box-shadow 0.2s, background-color 0.2s;
+}
+
+.header-barraBusca__wrapper__form:focus-within {
     background-color: #FFFFFF;
-    border-radius: 20px;
+    box-shadow: 0 0 0 2px var(--blue);
 }
 
 .header-barraBusca__wrapper__form input,
@@ -61,24 +110,29 @@
     border: none;
 }
 
-
 .header-barraBusca__wrapper__form input {
-    color: #A2A2A2;
-    font-family: 'Raleway';
-    font-style: normal;
+    color: var(--ink);
+    flex: 1;
+    font-family: 'Raleway', sans-serif;
+    font-size: var(--text-base);
     font-weight: 400;
-    font-size: 14px;
-    line-height: 16px;
-    padding: .5rem 1rem;
+    line-height: var(--leading-base);
+    min-width: 0;
+    padding: var(--s1) var(--s2);
 }
 
-.header-barraBusca__wrapper__form input:focus {
+.header-barraBusca__wrapper__form input::placeholder {
+    color: var(--ink-soft);
+}
+
+.header-barraBusca__wrapper__form input:focus,
+.header-barraBusca__wrapper__form input:focus-visible {
     outline: none;
 }
 
-
 .header-barraBusca__wrapper__form button {
-    font-size: 24px;
-    color: #A2A2A2;
-    padding: .5rem 1rem .5rem 0;
+    color: var(--ink-soft);
+    cursor: pointer;
+    font-size: var(--text-base);
+    padding: var(--s1) var(--s2) var(--s1) 0;
 }

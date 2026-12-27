@@ -1,11 +1,13 @@
 .footer {
-    color: #464646;
-    font-family: 'Raleway';
-    font-size: 16px;
-    font-style: normal;
+    color: var(--ink-soft);
+    font-family: 'Raleway', sans-serif;
+    font-size: var(--text-sm);
     font-weight: 500;
-    line-height: 19px;
-    padding: 20px;
+    line-height: var(--leading-sm);
+    padding: var(--s4) var(--gutter);
     text-align: center;
-    padding: 1rem 0;
+}
+
+.footer a {
+    color: var(--blue-deep);
 }

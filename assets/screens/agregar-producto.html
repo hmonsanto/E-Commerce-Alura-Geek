@@ -43,17 +43,6 @@
                     <input type="search" id="buscar" name="query" class="" placeholder="¿Qué deseas buscar?">
                     <button class="" type="submit"><i class="fa fa-search"></i></button>
                 </form>
-
-            <section class="admin">
-                <div class="admin__cabecera">
-                    <h3 class="admin__titulo">Productos en el catálogo (<span id="admin-cuenta">0</span>)</h3>
-                    <button type="button" class="admin__btn" id="btn-restaurar">Restaurar ejemplo</button>
-                </div>
-                <p class="admin__nota">
-                    Los cambios se guardan en este navegador: el sitio es estático y no tiene servidor.
-                </p>
-                <ul class="admin__lista" id="lista-productos"></ul>
-            </section>
             </div>
         </nav>
     </header>
@@ -123,6 +112,17 @@
                 <p class="formulario__aviso" id="aviso-admin" role="status" aria-live="polite"></p>
                 <button class="button button-agregar">Agregar producto</button>
             </form>
+        </section>
+
+        <section class="admin">
+            <div class="admin__cabecera">
+                <h3 class="admin__titulo">Productos en el catálogo (<span id="admin-cuenta">0</span>)</h3>
+                <button type="button" class="admin__btn" id="btn-restaurar">Restaurar ejemplo</button>
+            </div>
+            <p class="admin__nota">
+                Los cambios se guardan en este navegador: el sitio es estático y no tiene servidor.
+            </p>
+            <ul class="admin__lista" id="lista-productos"></ul>
         </section>
 
         <section class="contacto">
